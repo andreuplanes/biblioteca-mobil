@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <!-- ═══════════════════════════════════════════════════════════════════════════════════════════════
-     PANELL · BIBLIOTECA MÒBIL · v3.7 (25/11/2026)
+     PANELL · BIBLIOTECA MÒBIL · v3.9 (17/12/2026)
      IDENTITAT PANELL: id oficina-biblioteca-mobil-rev · fitxer apps/oficina_tecnica/_cuina/oficina_biblioteca_mobil_rev.html ·
        sector oficina_tecnica · CUINA (prova). Al PANELL s'obre DINS D'UN iPHONE simulat (mode PANELL: llegeix el disc pel servidor,
        visor 3D a apps/comu/visor3d/). La DEFINITIVA per als mòbils és el mateix fitxer publicat fora (GitHub Pages) amb
        manifest + icones + model-viewer.min.js al costat, on llegeix el Dropbox de cada usuari.
+     v3.9 (17/12/2026): NOMÉS EL NÚMERO, per portar el mateix que la Biblioteca de Projectes v3.9 (v3.8: caselles i «🔗 Enviar els
+      seleccionats» amb enllaços de Dropbox; v3.9: guia «❓ Com es fa»). A la Mòbil no hi ha cap altre canvi. Es recupera a la cuina des de
+      _versions/oficina_biblioteca_mobil_arxivat_2026-12-08.html (s'havia arxivat i ja no era al catàleg) i es torna a posar al catàleg.
      v3.7 (25/11/2026): EL PES I LA DATA DELS VÍDEOS I ELS 3D (Andreu: «a la mòbil no veig la data de creació»; «que indiqui el tamany de l'arxiu»;
       «els vídeos em peten i els 3D grans no es carreguen»). A cada miniatura de MEDIA, una franja a dalt amb la data i l'hora del fitxer i el pes,
       amb color (🟢 ≤ 15 MB vídeo / ≤ 8 MB 3D · 🟠 ≤ 35 / ≤ 20 · 🔴 més), i 📱 als fitxers «_mobil»; a la llista de lliurables, l'hora i el pes amb
@@ -180,7 +183,7 @@
 <meta name="theme-color" content="#1f3a5f">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Biblioteca de Projectes · mòbil · v3.7</title>
+<title>Biblioteca de Projectes · mòbil · v3.9</title>
 <style>
 :root{ --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px); --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px); --blau:#1f3a5f; --blau2:#2d5fa6; --fons:#f4f3ee; --carta:#fff; --text:#1c1c1c; --gris:#6b6a62; --linia:#dcdad2; --verd:#2e7d32; --taronja:#b87000; --verm:#c62828; }
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -353,7 +356,7 @@ model-viewer .ar{ position:absolute; top:12px; right:12px; background:#fff; colo
 
 <header>
   <button id="bEnrere" style="display:none">‹</button>
-  <h1 id="titol">Biblioteca de Projectes</h1><span id="versionBadge" class="hver">v3.7</span>
+  <h1 id="titol">Biblioteca de Projectes</h1><span id="versionBadge" class="hver">v3.9</span>
   <button id="bActualitza" title="Actualitzar des de Dropbox">↻</button>
   <a id="bTancaPanell" href="/sistema/coordinador.html" onclick="return tancaApp(event)" title="Tancar i tornar al menú principal del PANELL" style="display:none">✕</a>
   <button id="bConfig" title="Configuració">⚙</button>
@@ -452,7 +455,7 @@ model-viewer .ar{ position:absolute; top:12px; right:12px; background:#fff; colo
 
 <script>
 /* ═════════════ Configuració ═════════════ */
-const APP_VERSION = 'v3.7';   /* v0.9e: es veu a ⚙ (Configuració) i a la barra del marc de l'iPhone al PANELL; canviar-la a cada versió */
+const APP_VERSION = 'v3.9';   /* v0.9e: es veu a ⚙ (Configuració) i a la barra del marc de l'iPhone al PANELL; canviar-la a cada versió */
 document.addEventListener('DOMContentLoaded',()=>{ const v=document.getElementById('versionBadge'); if(v) v.textContent=APP_VERSION; });   /* v2.2 */
 const APP_KEY_DEFECTE = 'dxrv8aimitxgbmf';   // clau de l'app de Dropbox «PANELL Biblioteca mobil» (Andreu, 12/10/2026); també es pot canviar a ⚙
 const ARREL_DEFECTE   = '/PANELL';   // carpeta del PANELL a Dropbox
