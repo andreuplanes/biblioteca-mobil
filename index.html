@@ -3,11 +3,19 @@
 <head>
 <meta charset="utf-8">
 <!-- ═══════════════════════════════════════════════════════════════════════════════════════════════
-     PANELL · BIBLIOTECA MÒBIL · v3.9 (17/12/2026)
+     PANELL · BIBLIOTECA MÒBIL · v4.0 (19/12/2026)
      IDENTITAT PANELL: id oficina-biblioteca-mobil-rev · fitxer apps/oficina_tecnica/_cuina/oficina_biblioteca_mobil_rev.html ·
        sector oficina_tecnica · CUINA (prova). Al PANELL s'obre DINS D'UN iPHONE simulat (mode PANELL: llegeix el disc pel servidor,
        visor 3D a apps/comu/visor3d/). La DEFINITIVA per als mòbils és el mateix fitxer publicat fora (GitHub Pages) amb
        manifest + icones + model-viewer.min.js al costat, on llegeix el Dropbox de cada usuari.
+     v4.0 (19/12/2026): ELS 3D GROSSOS PENJAVEN L'IPHONE (Andreu, HOTEL CAPRICI, iPhone 18 Pro Max: «es penja l'iPhone i no puc reproduir més
+      dels primers 3 o 4 segons» del vídeo; a MEDIA hi havia tres 3D de 216, 296 i 80 MB). Per fer la MINIATURA d'un 3D es carrega el model
+      SENCER (fesFoto3D), un darrere l'altre i sense límit de pes; i per desar-lo a l'aparell es llegeix sencer a la memòria (baixaLlista).
+      Amb un vídeo obert, l'iPhone es quedava sense memòria. Ara, un 3D de més de 20 MB (MAX_3D_SOL, el llindar 🔴 «massa gros»):
+        · NO té miniatura: una targeta «🧊 3D gros · pes» (es3DGros, a posaPrevia);
+        · NO es baixa a l'aparell, ni sol ni amb «guardar el projecte» (offPendents, baixaLlista: surt al resum com a «massa gros»);
+        · abans d'OBRIR-LO, pregunta (pot trigar molt o penjar el telèfon). Els 3D lleugers, com sempre.
+      La Biblioteca de Projectes v4.0 porta la mateixa regla per a les miniatures.
      v3.9 (17/12/2026): NOMÉS EL NÚMERO, per portar el mateix que la Biblioteca de Projectes v3.9 (v3.8: caselles i «🔗 Enviar els
       seleccionats» amb enllaços de Dropbox; v3.9: guia «❓ Com es fa»). A la Mòbil no hi ha cap altre canvi. Es recupera a la cuina des de
       _versions/oficina_biblioteca_mobil_arxivat_2026-12-08.html (s'havia arxivat i ja no era al catàleg) i es torna a posar al catàleg.
@@ -183,7 +191,7 @@
 <meta name="theme-color" content="#1f3a5f">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Biblioteca de Projectes · mòbil · v3.9</title>
+<title>Biblioteca de Projectes · mòbil · v4.0</title>
 <style>
 :root{ --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px); --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px); --blau:#1f3a5f; --blau2:#2d5fa6; --fons:#f4f3ee; --carta:#fff; --text:#1c1c1c; --gris:#6b6a62; --linia:#dcdad2; --verd:#2e7d32; --taronja:#b87000; --verm:#c62828; }
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -254,6 +262,8 @@ body.offline header{ background:#6b5526; }
 .mini2, .mini{ position:relative; cursor:pointer; }
 .mini2 > img.pv, .mini2 > video.pv, .mini > img.pv, .mini > video.pv{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#e9e7df; }
 .mini2.m3d > img.pv, .mini.m3d > img.pv{ object-fit:contain; background:linear-gradient(#dfe9f2,#f4f6f8 60%,#fbfaf7); }
+.pv-gros{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font-size:30px; line-height:1; background:linear-gradient(#dfe9f2,#f4f6f8 60%,#fbfaf7); color:#5b6470; text-align:center; }
+.pv-gros small{ font-size:11px; font-weight:600; padding:0 4px; }
 .pv-marca{ position:absolute; left:5px; bottom:5px; background:rgba(0,0,0,.55); color:#fff; font-size:11px; line-height:1; padding:4px 6px; border-radius:999px; pointer-events:none; }
 .mini .pv-marca{ bottom:auto; top:5px; }
 .fitxer .cos{ flex:1; min-width:0; padding:10px 10px 8px; display:flex; flex-direction:column; gap:6px; }
@@ -356,7 +366,7 @@ model-viewer .ar{ position:absolute; top:12px; right:12px; background:#fff; colo
 
 <header>
   <button id="bEnrere" style="display:none">‹</button>
-  <h1 id="titol">Biblioteca de Projectes</h1><span id="versionBadge" class="hver">v3.9</span>
+  <h1 id="titol">Biblioteca de Projectes</h1><span id="versionBadge" class="hver">v4.0</span>
   <button id="bActualitza" title="Actualitzar des de Dropbox">↻</button>
   <a id="bTancaPanell" href="/sistema/coordinador.html" onclick="return tancaApp(event)" title="Tancar i tornar al menú principal del PANELL" style="display:none">✕</a>
   <button id="bConfig" title="Configuració">⚙</button>
@@ -455,7 +465,7 @@ model-viewer .ar{ position:absolute; top:12px; right:12px; background:#fff; colo
 
 <script>
 /* ═════════════ Configuració ═════════════ */
-const APP_VERSION = 'v3.9';   /* v0.9e: es veu a ⚙ (Configuració) i a la barra del marc de l'iPhone al PANELL; canviar-la a cada versió */
+const APP_VERSION = 'v4.0';   /* v0.9e: es veu a ⚙ (Configuració) i a la barra del marc de l'iPhone al PANELL; canviar-la a cada versió */
 document.addEventListener('DOMContentLoaded',()=>{ const v=document.getElementById('versionBadge'); if(v) v.textContent=APP_VERSION; });   /* v2.2 */
 const APP_KEY_DEFECTE = 'dxrv8aimitxgbmf';   // clau de l'app de Dropbox «PANELL Biblioteca mobil» (Andreu, 12/10/2026); també es pot canviar a ⚙
 const ARREL_DEFECTE   = '/PANELL';   // carpeta del PANELL a Dropbox
@@ -972,10 +982,17 @@ async function posaPrevia(box){
       v.onerror=()=>v.remove(); v.onloadeddata=()=>box.insertAdjacentHTML('beforeend','<span class="pv-marca">▶ vídeo</span>'); v.src=u+'#t=0.6'; box.prepend(v); }
     else if(f.tipus==='doc'){ const u=await fotoPDF(f); if(u){ box.classList.add('pdf'); box.insertAdjacentHTML('afterbegin','<img class="pv" src="'+u+'" alt="">'); if(!box.classList.contains('ic')) box.insertAdjacentHTML('beforeend','<span class="pv-marca">📄 PDF</span>'); } }
     else if(f.tipus==='cad'){ const d=dxfDe(f); const u=d?await fotoDXF(d):null; if(u){ box.classList.add('pla'); box.insertAdjacentHTML('afterbegin','<img class="pv" src="'+u+'" alt="">'); if(!box.classList.contains('ic')) box.insertAdjacentHTML('beforeend','<span class="pv-marca">📐 '+ext(f.nom).toUpperCase()+'</span>'); } }
+    else if(f.tipus==='3d' && await es3DGros(f)){ box.classList.add('m3d'); box.insertAdjacentHTML('afterbegin','<div class="pv pv-gros">🧊<small>3D gros'+(f.mida?' · '+midaTx(f.mida):'')+'</small></div>'); }   /* v4.0: sense carregar el model */
     else if(f.tipus==='3d'){ const u=await foto3D(f.cami); if(u){ box.classList.add('m3d'); box.insertAdjacentHTML('afterbegin','<img class="pv" src="'+u+'" alt="">'); box.insertAdjacentHTML('beforeend','<span class="pv-marca">🧊 3D</span>'); } }
   }catch(e){}
 }
 /* ── PDF (v0.8): pdf.js (Mozilla, Apache 2.0) desat al costat; els bytes es guarden (els últims 6) per no baixar dos cops ── */
+/* v4.0 · ELS 3D GROSSOS: més enllà d'aquest pes un 3D no es carrega mai sol (ni miniatura ni baixada) i en obrir-lo es pregunta. Si no se'n sap el
+   pes, es demana (al PANELL, amb HEAD); si tampoc, es tracta com a gros: val més una targeta sense dibuix que un telèfon penjat. */
+const MAX_3D_SOL=20e6;
+async function es3DGros(f){
+  if(!(+f.mida>0) && LOCAL){ try{ const r=await fetch(urlLocal(f.cami), { method:'HEAD', cache:'no-store' }), n=r.ok ? +r.headers.get('Content-Length') : 0; if(n>0) f.mida=n; }catch(e){} }
+  return !(+f.mida>0) || +f.mida>MAX_3D_SOL; }
 const PDF_MAX_PREVIA=15e6;   /* PDF més grossos: sense miniatura (massa dades al mòbil); al visor, sí */
 let _pdfjs=null;
 function carregaPDF(){
@@ -1153,6 +1170,7 @@ async function obreVisor(f, enviar, seq){
   const C=$('vCos'); C.innerHTML='<div class="cad" style="color:#999">⏳</div>'; $('visor').classList.add('obert');
   $('vEnvia').disabled=false; $('vEnvia').textContent='📤 Enviar'; $('vObre').style.display='none'; $('vObre').disabled=false; $('vObre').textContent='📄 Obrir amb…'; $('vBaixa').removeAttribute('href'); $('vDropbox').style.display=o.enllac?'':'none'; if(o.enllac) $('vDropbox').href=o.enllac;
   try{ const u=await enllacTemporal(f.cami); if(VF!==f) return; $('vBaixa').href=u; $('vBaixa').setAttribute('download', f.nom);
+    if(f.tipus==='3d' && await es3DGros(f) && !confirm('Aquest 3D és molt gros'+(f.mida?' ('+midaTx(f.mida)+')':'')+'.\n\nEn un telèfon pot trigar molt a obrir-se o penjar l\'app.\n\nObrir-lo igualment?')){ if(VF===f) tancaVisor(); return; }   /* v4.0 */
     if(f.tipus==='3d'){ await carregaVisor3D(); if(VF!==f) return;
       C.innerHTML='<model-viewer src="'+u+'" camera-controls touch-action="none" min-camera-orbit="auto auto 0.03m" min-field-of-view="4deg" disable-zoom disable-tap disable-pan ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral" interaction-prompt="none" camera-orbit="-35deg 60deg auto" style="width:100%;height:100%;background:linear-gradient(#dfe9f2,#f4f6f8 60%,#fbfaf7)">'
         +'<button slot="ar-button" class="ar">📱 Veure-ho a l\'espai</button></model-viewer>'
@@ -1248,6 +1266,7 @@ async function baixaLlista(L, pin){ OFF_ATURA=false; let wl=null;
   try{ if(navigator.wakeLock) wl=await navigator.wakeLock.request('screen'); }catch(e){}   /* que la pantalla no s'apagui mentre baixa */
   const total=L.reduce((a,f)=>a+(f.mida||0),0)||1; let fet=0, n=0; const errs=[]; pin(0, total, 0, L.length);
   for(const f of L){ if(OFF_ATURA) break;
+    if(f.tipus==='3d' && +f.mida>MAX_3D_SOL){ errs.push(f.nom+': 3D massa gros ('+midaTx(f.mida)+'), no es desa a l\'aparell'); fet+=f.mida||0; pin(fet, total, n, L.length); continue; }   /* v4.0: es llegiria sencer a la memòria */
     try{ const u=LOCAL ? urlLocal(f.cami) : (await rpc('files/get_temporary_link',{ path:f.cami })).link;
       const r=await fetch(u); if(!r.ok) throw new Error('HTTP '+r.status); let blob;
       if(r.body && r.body.getReader){ const rd=r.body.getReader(), parts=[]; let b=0;
@@ -1276,7 +1295,7 @@ async function baixaOff(p, L){ const B=$('fOff'), cal=L.filter(f=>!(offTe(f.cami
 const OFF_AUTO_TIPUS=['video','3d'], OFF_AVIS=50e6;
 let OFF_SYNC=false, OFF_DESPRES=false;
 function offAuto(){ try{ return localStorage.getItem('bm.offAuto')!=='0'; }catch(e){ return true; } }
-function offPendents(){ return INV.flatMap(p=>p.media.concat(p.lliur)).filter(f=>OFF_AUTO_TIPUS.includes(f.tipus) && !(offTe(f.cami) && offAlDia(f.cami))); }
+function offPendents(){ return INV.flatMap(p=>p.media.concat(p.lliur)).filter(f=>OFF_AUTO_TIPUS.includes(f.tipus) && !(f.tipus==='3d' && +f.mida>MAX_3D_SOL) && !(offTe(f.cami) && offAlDia(f.cami))); }   /* v4.0: els 3D grossos no es baixen sols */
 async function offNeteja(FTL){ if(!INV.length) return 0; const vius=new Set(INV.flatMap(p=>p.media.concat(p.lliur)).map(f=>f.cami)), ftb=ftBase()+'/'; let n=0;
   const ftOk=!!(FTL && FTL.complet); if(ftOk) FTL.L.forEach(f=>vius.add(f.cami));
   for(const c of Object.keys(OFF.meta)){ if(c.startsWith(ftb) && !ftOk) continue; if(!vius.has(c)){ await offTreu(c); n++; } } return n; }
