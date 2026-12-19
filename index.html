@@ -3,11 +3,20 @@
 <head>
 <meta charset="utf-8">
 <!-- ═══════════════════════════════════════════════════════════════════════════════════════════════
-     PANELL · BIBLIOTECA MÒBIL · v4.0 (19/12/2026)
+     PANELL · BIBLIOTECA MÒBIL · v4.2 (19/12/2026)
      IDENTITAT PANELL: id oficina-biblioteca-mobil-rev · fitxer apps/oficina_tecnica/_cuina/oficina_biblioteca_mobil_rev.html ·
        sector oficina_tecnica · CUINA (prova). Al PANELL s'obre DINS D'UN iPHONE simulat (mode PANELL: llegeix el disc pel servidor,
        visor 3D a apps/comu/visor3d/). La DEFINITIVA per als mòbils és el mateix fitxer publicat fora (GitHub Pages) amb
        manifest + icones + model-viewer.min.js al costat, on llegeix el Dropbox de cada usuari.
+     v4.2 (19/12/2026): DUES VISTES DEL PROJECTE (Andreu: «hem de poder triar la visibilitat del projecte: per opcions, com fins ara, i ficar per
+      data»). El botó de la fitxa (bOrdF) tria la vista: «per opcions» (EXACTAMENT com fins a la v4.0: un bloc per opció, fitxers per nom) o
+      «per data»: UNA sola llista amb tots els fitxers del projecte, de totes les opcions, del més nou al més vell; a cada fitxer, el nom de la
+      seva opció (◆). Substitueix l'ordre per data de la v4.1, que mantenia els blocs per opció. Es recorda (bm.ordFitxers). Igual a Projectes v4.2.
+     v4.1 (19/12/2026): ORDENAR PER DATA DINS D'UN PROJECTE (Andreu: «tindríem que poder ordenar per data, perquè així serà fàcil localitzar els
+      últims creats; ara mateix, si tenim moltes opcions, és complicat trobar el vídeo o 3D que volem»). A la fitxa del projecte, botó
+      «↕ Ordre» (bOrdF): «per nom» (com fins ara) o «per data» (els més nous primer). Per data: dins de cada bloc, els fitxers del més nou al
+      més vell (ordAnt; els «_anterior» continuen al final) i les OPCIONS (variants), la que té el fitxer més nou a dalt de tot (varsOrd).
+      Al títol de cada opció, la data del seu fitxer més nou. Es recorda (bm.ordFitxers). El mateix a la Biblioteca de Projectes v4.1.
      v4.0 (19/12/2026): ELS 3D GROSSOS PENJAVEN L'IPHONE (Andreu, HOTEL CAPRICI, iPhone 18 Pro Max: «es penja l'iPhone i no puc reproduir més
       dels primers 3 o 4 segons» del vídeo; a MEDIA hi havia tres 3D de 216, 296 i 80 MB). Per fer la MINIATURA d'un 3D es carrega el model
       SENCER (fesFoto3D), un darrere l'altre i sense límit de pes; i per desar-lo a l'aparell es llegeix sencer a la memòria (baixaLlista).
@@ -191,7 +200,7 @@
 <meta name="theme-color" content="#1f3a5f">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Biblioteca de Projectes · mòbil · v4.0</title>
+<title>Biblioteca de Projectes · mòbil · v4.2</title>
 <style>
 :root{ --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px); --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px); --blau:#1f3a5f; --blau2:#2d5fa6; --fons:#f4f3ee; --carta:#fff; --text:#1c1c1c; --gris:#6b6a62; --linia:#dcdad2; --verd:#2e7d32; --taronja:#b87000; --verm:#c62828; }
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -366,7 +375,7 @@ model-viewer .ar{ position:absolute; top:12px; right:12px; background:#fff; colo
 
 <header>
   <button id="bEnrere" style="display:none">‹</button>
-  <h1 id="titol">Biblioteca de Projectes</h1><span id="versionBadge" class="hver">v4.0</span>
+  <h1 id="titol">Biblioteca de Projectes</h1><span id="versionBadge" class="hver">v4.2</span>
   <button id="bActualitza" title="Actualitzar des de Dropbox">↻</button>
   <a id="bTancaPanell" href="/sistema/coordinador.html" onclick="return tancaApp(event)" title="Tancar i tornar al menú principal del PANELL" style="display:none">✕</a>
   <button id="bConfig" title="Configuració">⚙</button>
@@ -440,6 +449,7 @@ model-viewer .ar{ position:absolute; top:12px; right:12px; background:#fff; colo
   <div class="sub" id="fSub"></div>
   <div id="fNota" style="margin:0 12px 6px;font-size:14px;color:var(--gris)"></div>
   <div id="fOff" class="offcaixa"></div>
+  <div style="margin:10px 12px 0"><button id="bOrdF" style="font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border-radius:10px;border:1px solid var(--vora,#d5dbe3);background:var(--fons2,#fff);color:inherit" title="Canvia l'ordre dels fitxers i de les opcions d'aquest projecte">👁 Vista</button></div>
   <div class="seccio" id="sMedia">🎞 Media</div>
   <div class="graella" id="fMedia"></div>
   <div class="seccio" id="sLliur">📎 Lliurables</div>
@@ -465,7 +475,7 @@ model-viewer .ar{ position:absolute; top:12px; right:12px; background:#fff; colo
 
 <script>
 /* ═════════════ Configuració ═════════════ */
-const APP_VERSION = 'v4.0';   /* v0.9e: es veu a ⚙ (Configuració) i a la barra del marc de l'iPhone al PANELL; canviar-la a cada versió */
+const APP_VERSION = 'v4.2';   /* v0.9e: es veu a ⚙ (Configuració) i a la barra del marc de l'iPhone al PANELL; canviar-la a cada versió */
 document.addEventListener('DOMContentLoaded',()=>{ const v=document.getElementById('versionBadge'); if(v) v.textContent=APP_VERSION; });   /* v2.2 */
 const APP_KEY_DEFECTE = 'dxrv8aimitxgbmf';   // clau de l'app de Dropbox «PANELL Biblioteca mobil» (Andreu, 12/10/2026); també es pot canviar a ⚙
 const ARREL_DEFECTE   = '/PANELL';   // carpeta del PANELL a Dropbox
@@ -504,7 +514,14 @@ function grupVar(p, f){ /* a quina variant va el fitxer: el slug; '' = fitxer de
   if(f.var) return f.var; const on=String(f.on||'').toUpperCase();
   if(on.startsWith('MAMPARES')) return ''; if(on.startsWith('MEDIA') && (f.tipus==='3d' || f.tipus==='video')) return ''; return null; }
 function esAnt(f){ return /_anterior\.[a-z0-9]+$/i.test(f.nom||'') ? 1 : 0; }
-function ordAnt(L){ return L.slice().sort((a,b)=>esAnt(a)-esAnt(b)); }   /* els «_anterior», al final (l'ordre de la resta es manté) */
+/* v4.1 · l'ordre dels fitxers dins d'un projecte: 'nom' (com sempre) o 'data' (els més nous primer). Es recorda. */
+let ORD_F='nom'; try{ if(localStorage.getItem('bm.ordFitxers')==='data') ORD_F='data'; }catch(e){}
+function tmsF(f){ const t=f && f.mod ? +new Date(f.mod) : 0; return isNaN(t) ? 0 : t; }
+function ordAnt(L){ const A=L.slice(); if(ORD_F==='data') A.sort((a,b)=>tmsF(b)-tmsF(a)); return A.sort((a,b)=>esAnt(a)-esAnt(b)); }   /* els «_anterior», al final (l'ordre de la resta es manté) */
+function darrerDe(G){ return G.reduce((m,f)=>Math.max(m, tmsF(f)), 0); }
+function varsOrd(p, F){ const V=(p.variants||[]).slice(); if(ORD_F!=='data') return V; const D=new Map(V.map(v=>[v, darrerDe(F.filter(f=>grupVar(p,f)===v.slug))])); return V.sort((a,b)=>D.get(b)-D.get(a)); }
+function pintaOrdF(){ const b=$('bOrdF'); if(b) b.textContent='👁 Vista: '+(ORD_F==='data' ? 'per data (nous primer)' : 'per opcions'); }
+function etqOpcio(f){ const p=OBERT; if(ORD_F!=='data' || !p || !teVariants(p)) return ''; const g=grupVar(p,f); return g===null ? '' : '◆ '+nomVar(p,g)+' · '; }   /* v4.2: a la vista per data, de quina opció és */
 const VAR_PLEG = new Set();   /* blocs de variant plegats a la fitxa (ruta|slug) */
 
 let DB = { projectes:{}, fitxers:{} };   // catàleg de la Biblioteca (només lectura)
@@ -924,8 +941,9 @@ function obreFitxa(p){
   OBERT=p; $('fNom').innerHTML=(pj(p).destacat?'<span class="estrella">★</span> ':'')+esc(nomVisible(p)); $('titol').textContent=nomVisible(p);
   const sub=[sistemesDe(p).join(' · '), anyDe(p), CFG.pres?'':(p.meta.client||''), p.meta.ubicacio||''].filter(Boolean).join(' · '); $('fSub').textContent=sub;
   $('fNota').textContent=pj(p).nota||''; pintaOff(p);   /* v3.1 */
-  const V=teVariants(p), Fp=fitxersDe(p), comu=V ? Fp.filter(f=>grupVar(p,f)===null) : Fp;   /* v3.2: amb variants, aquí només el comú */
-  $('sMedia').textContent=V?'🎞 Media comuna':'🎞 Media'; $('sLliur').textContent=V?'📎 Lliurables comuns':'📎 Lliurables';
+  pintaOrdF(); $('bOrdF').onclick=()=>{ ORD_F=(ORD_F==='data' ? 'nom' : 'data'); try{ localStorage.setItem('bm.ordFitxers', ORD_F); }catch(e){} const y=window.scrollY; obreFitxa(p); window.scrollTo(0, y); };   /* v4.1 */
+  const perData=(ORD_F==='data'), V=teVariants(p) && !perData, Fp=fitxersDe(p), comu=V ? Fp.filter(f=>grupVar(p,f)===null) : Fp;   /* v3.2: amb variants, aquí només el comú · v4.2: per data, tot junt */
+  $('sMedia').textContent=V?'🎞 Media comuna':(perData && teVariants(p) ? '🎞 Media · totes les opcions, per data' : '🎞 Media'); $('sLliur').textContent=V?'📎 Lliurables comuns':(perData && teVariants(p) ? '📎 Lliurables · totes les opcions, per data' : '📎 Lliurables');
   const M=$('fMedia'); M.innerHTML=''; const med=ordAnt(comu.filter(esMediaF));
   if(!med.length) M.innerHTML='<div class="buit" style="grid-column:1/-1;padding:14px">'+(V?'Res de comú a MEDIA (cada variant, a sota).':'Sense vídeos ni imatges a MEDIA.')+'</div>';
   pintaMed(M, med);
@@ -949,13 +967,13 @@ function capMed(f){ const nv=pesNiv(f), pes=f.mida ? midaTx(f.mida) : '', dt=dat
    la miniatura, i la franja es refà. L'etiqueta «▶ vídeo / 3D» baixa sota la franja, que la tapava. */
 function pesLocal(el, f){ if(!LOCAL || +f.mida>0 || !(f.tipus==='video' || f.tipus==='3d')) return;
   fetch(urlLocal(f.cami), { method:'HEAD', cache:'no-store' }).then(r=>{ const n=r.ok ? +r.headers.get('Content-Length') : 0; if(!(n>0)) return; f.mida=n; const c=el.querySelector('.cap'), h=capMed(f); if(c) c.outerHTML=h; else el.insertAdjacentHTML('afterbegin', h); }).catch(()=>{}); }
-function pintaMed(M, med){ med.forEach(f=>{ const o=fx(f.cami), el=document.createElement('div'); el.className='mini'; el.innerHTML=icona(f.tipus)+capMed(f)+(o.destacat?'<span class="estrella">★</span>':'')+'<div class="peu">'+(esAnt(f)?'🕘 ':'')+esc(o.titol||f.nom)+'</div>'; M.appendChild(el); demanaPrevia(el, f, med); pesLocal(el, f); }); }
-function pintaLl(Ll, ll){ ll.forEach(f=>{ const o=fx(f.cami), el=document.createElement('div'); el.className='fila'; el.innerHTML='<div class="ic">'+icona(f.tipus)+'</div><div class="t"><div class="n">'+(o.destacat?'<span class="estrella">★</span> ':'')+(esAnt(f)?'🕘 ':'')+esc(o.titol||f.nom)+'</div><div class="on">'+esc(f.on||'projecte')+(f.mida?' · <span class="pes '+pesNiv(f)+'" style="font-weight:600;filter:brightness(.62)">'+midaTx(f.mida)+'</span>':'')+(esMobilF(f)?' · 📱':'')+'</div></div><div class="d">'+dataHoraTx(f.mod)+'</div>'; el.onclick=()=>obreVisor(f, false, ll); Ll.appendChild(el); if(f.tipus==='doc' || f.tipus==='cad') demanaPrevia(el.querySelector('.ic'), f, ll); }); }
+function pintaMed(M, med){ med.forEach(f=>{ const o=fx(f.cami), el=document.createElement('div'); el.className='mini'; el.innerHTML=icona(f.tipus)+capMed(f)+(o.destacat?'<span class="estrella">★</span>':'')+'<div class="peu">'+(esAnt(f)?'🕘 ':'')+esc(etqOpcio(f))+esc(o.titol||f.nom)+'</div>'; M.appendChild(el); demanaPrevia(el, f, med); pesLocal(el, f); }); }
+function pintaLl(Ll, ll){ ll.forEach(f=>{ const o=fx(f.cami), el=document.createElement('div'); el.className='fila'; el.innerHTML='<div class="ic">'+icona(f.tipus)+'</div><div class="t"><div class="n">'+(o.destacat?'<span class="estrella">★</span> ':'')+(esAnt(f)?'🕘 ':'')+esc(o.titol||f.nom)+'</div><div class="on">'+esc(etqOpcio(f))+esc(f.on||'projecte')+(f.mida?' · <span class="pes '+pesNiv(f)+'" style="font-weight:600;filter:brightness(.62)">'+midaTx(f.mida)+'</span>':'')+(esMobilF(f)?' · 📱':'')+'</div></div><div class="d">'+dataHoraTx(f.mod)+'</div>'; el.onclick=()=>obreVisor(f, false, ll); Ll.appendChild(el); if(f.tipus==='doc' || f.tipus==='cad') demanaPrevia(el.querySelector('.ic'), f, ll); }); }
 /* v3.2 · un bloc per variant: títol (nom · fitxer del projecte · sistemes; un toc el plega) i el seu 3D, vídeos i plànols */
-function pintaVariants(p){ const B=$('fVars'); B.innerHTML=''; if(!teVariants(p)) return; const F=fitxersDe(p);
-  p.variants.forEach(v=>{ const k=p.ruta+'|'+v.slug, plegat=VAR_PLEG.has(k), G=F.filter(f=>grupVar(p,f)===v.slug);
+function pintaVariants(p){ const B=$('fVars'); B.innerHTML=''; if(!teVariants(p) || ORD_F==='data') return;   /* v4.2: per data no hi ha blocs */ const F=fitxersDe(p);
+  varsOrd(p, F).forEach(v=>{ const k=p.ruta+'|'+v.slug, plegat=VAR_PLEG.has(k), G=F.filter(f=>grupVar(p,f)===v.slug), dG=darrerDe(G);   /* v4.1: per data, la del fitxer més nou a dalt */
     const cap=document.createElement('div'); cap.className='seccio var';
-    cap.innerHTML=(plegat?'▸ ':'▾ ')+'◆ '+esc(nomVar(p,v.slug))+'<span class="vsub">'+esc([v.slug?'':'fitxer del projecte', v.orfe?'sense fitxer de Mampares (nom antic?)':'', (v.sis||[]).join(' · '), G.length?G.length+' fitxer'+(G.length>1?'s':''):''].filter(Boolean).join(' · '))+'</span>';
+    cap.innerHTML=(plegat?'▸ ':'▾ ')+'◆ '+esc(nomVar(p,v.slug))+'<span class="vsub">'+esc([v.slug?'':'fitxer del projecte', v.orfe?'sense fitxer de Mampares (nom antic?)':'', (v.sis||[]).join(' · '), G.length?G.length+' fitxer'+(G.length>1?'s':''):'', dG?'darrer '+dataHoraTx(dG):''].filter(Boolean).join(' · '))+'</span>';
     cap.onclick=()=>{ if(VAR_PLEG.has(k)) VAR_PLEG.delete(k); else VAR_PLEG.add(k); pintaVariants(p); };
     B.appendChild(cap); if(plegat) return;
     if(!G.length){ const b=document.createElement('div'); b.className='buit'; b.style.padding='10px 14px'; b.textContent=OFFLINE?'Res desat a l\'aparell d\'aquesta variant.':'Encara sense 3D, vídeos ni plànols d\'aquesta variant.'; B.appendChild(b); return; }
